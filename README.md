@@ -174,7 +174,7 @@ queries/    SQL reports, run by DuckDB locally and saved in Athena
 
 ## How this was made
 
-This is a personal project. I first wrote it in Python and later rebuilt it in Java. I used Claude (Anthropic's AI assistant) along the way, to talk through the design and to write a large part of the code and tests. I went through all of it, ran it on my own computer and can walk you through how each part works. If something looks wrong, feel free to open an issue.
+This is a personal project. I chose the problem it solves and decided what it should do, based on the areas I want to work in. I first wrote it in Python and later rebuilt it in Java. I built it with help from Claude (Anthropic's AI assistant): we talked through the design and exchanged ideas as the project moved forward, and I got Claude's help with the code and tests wherever I needed it, which in practice was a large part of them. Every change is built and tested automatically on GitHub Actions. If something looks wrong or you have a question, feel free to open an issue.
 
 ## License
 
