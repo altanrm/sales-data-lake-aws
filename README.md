@@ -172,9 +172,9 @@ queries/    SQL reports, run by DuckDB locally and saved in Athena
 - A QuickSight dashboard on top of the Athena table
 - Schema versions, so a new export format can be added without breaking old data
 
-## How this was made
+## About this project
 
-This is a personal project. I chose the problem it solves and decided what it should do, based on the areas I want to work in. I built it with help from Claude (Anthropic's AI assistant): we talked through the design and exchanged ideas as the project moved forward, and I got Claude's help with the code and tests wherever I needed it, which in practice was a large part of them. Every change is built and tested automatically on GitHub Actions. If something looks wrong or you have a question, feel free to open an issue.
+This is my personal project. It checks daily order files, separates the broken rows and makes the clean data ready for SQL queries. I worked on it together with Claude (Anthropic's AI assistant): I got ideas and support from it throughout the process, including writing the code and the tests. When the project was finished, I tested it both manually and with Claude.
 
 ## License
 
