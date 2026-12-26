@@ -54,8 +54,8 @@ public final class Cli {
     }
 
     public static void main(String[] args) {
-        System.exit(run(args, new PrintStream(System.out, true, StandardCharsets.UTF_8),
-                new PrintStream(System.err, true, StandardCharsets.UTF_8)));
+        // System.out already uses the terminal's encoding, so "İstanbul" also prints correctly in a Windows console
+        System.exit(run(args, System.out, System.err));
     }
 
     public static int run(String[] args, PrintStream out, PrintStream err) {
