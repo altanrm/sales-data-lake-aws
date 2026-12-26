@@ -1,0 +1,15 @@
+# Build output
+target/
+infra/cdk.out/
+cdk.context.json
+
+# Generated data (recreate with: java -jar local/target/datalake.jar generate / ingest)
+data/raw/
+data/lake/
+
+# Editors / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

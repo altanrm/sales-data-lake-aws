@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.altanarmagan</groupId>
+        <artifactId>sales-data-lake-aws</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>infra</artifactId>
+    <name>Infrastructure as code (AWS CDK)</name>
+
+    <dependencies>
+        <!-- Shares the data contract (Schema.GLUE_COLUMNS) with the pipeline -->
+        <dependency>
+            <groupId>com.altanarmagan</groupId>
+            <artifactId>pipeline</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>software.amazon.awscdk</groupId>
+            <artifactId>aws-cdk-lib</artifactId>
+            <version>2.240.0</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <configuration>
+                    <mainClass>com.altanarmagan.datalake.infra.InfraApp</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

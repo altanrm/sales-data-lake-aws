@@ -1,0 +1,6 @@
+{
+  "app": "mvn -e -q compile exec:java",
+  "context": {
+    "max_reject_rate": "0.2"
+  }
+}

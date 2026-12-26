@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Build and test (pipeline, local mode, infrastructure)
+        run: |
+          chmod +x mvnw
+          ./mvnw -B install
+      - name: Run the pipeline locally end to end
+        run: |
+          java -jar local/target/datalake.jar generate
+          java -jar local/target/datalake.jar ingest
+          java -jar local/target/datalake.jar report
+      - name: Synthesize the CloudFormation template
+        working-directory: infra
+        run: npx --yes aws-cdk@2 synth --quiet
